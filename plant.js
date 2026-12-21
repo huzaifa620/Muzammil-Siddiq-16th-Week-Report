@@ -90,7 +90,7 @@
   function start(host, onReady) {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
     // Shadows are redrawn only when the view moves (and now and then for moving parts): half the draw calls.
     renderer.shadowMap.autoUpdate = false;
