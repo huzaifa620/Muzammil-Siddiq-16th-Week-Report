@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Model of the Production Site</title>
+<meta name="claude:search" content="A single interactive 3D model of a rubber insulation tube plant laid out as one line, from the chemical room and control room through the rubber cutter, kneader, bucket conveyor, mixing mill, sliding conveyor, batch-off line, extruder utilities, extruder, five curing ovens with chimney, print and cutting machines and final product to the powder room. Black title page with a serif heading, fifteen step buttons that fly the camera to each machine, and a process video at the end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,700;1,400&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f4f4f2;--mute:#a3a7ab;--line:#2c2f33;--panel:#0d0f11;--acc:#6fb1ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{font-family:Georgia,Gelasio,serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(16px,3vw)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* cover, as in the PDF */
+#cover{min-height:100svh;display:flex;align-items:center}
+#cover h1{font-size:clamp(44px,8vw,88px)}
+#cover h1 i{display:block;font-weight:400}
+.subt{font-size:clamp(17px,2vw,20px);margin:28px 0 22px;color:#e9e9e6}
+.meta{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:2px 16px;font-size:15px;max-width:760px}
+.meta .u{text-decoration:underline;text-underline-offset:3px}
+.meta .row2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;grid-column:1/-1;margin-top:22px}
+.meta .row2 span b{font-weight:400;display:inline-block;width:7.5em}
+.meta .row2 > span:last-child b{width:auto;margin-right:14px}
+
+/* the plant */
+section{padding:56px 0 24px;border-top:1px solid var(--line)}
+section h2{font-size:clamp(30px,4vw,44px)}
+.tag{color:var(--acc);font-size:15px;font-weight:700;margin-bottom:10px}
+.lead{color:var(--mute);margin:10px 0 20px;max-width:75ch}
+.viewer{position:relative;height:min(78svh,760px);min-height:440px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#d9e0e4;touch-action:none}
+.viewer canvas{display:block;width:100%;height:100%}
+.viewer .wait{position:absolute;inset:0;display:grid;place-items:center;color:#33404a;font-weight:700}
+.viewer .hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:#3b4852;background:rgba(255,255,255,.7);padding:3px 8px;border-radius:6px;pointer-events:none}
+.tools{position:absolute;top:10px;right:10px;display:flex;gap:8px}
+.tools button,.steps button{font:inherit;font-size:14px;color:var(--ink);background:#0b0d0f;border:1px solid #3a3f45;border-radius:999px;min-height:40px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.tools button[aria-pressed=true],.steps button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc)}
+.tools button:focus-visible,.steps button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+ol.steps{list-style:none;margin:12px 0 0;padding:4px 2px 10px;display:flex;align-items:center;overflow-x:auto;scrollbar-width:thin}
+ol.steps li{display:flex;align-items:center;flex:none}
+ol.steps li:not(:last-child)::after{content:"→";color:var(--acc);margin:0 6px}
+.steps b{color:var(--acc);margin-right:6px}
+.steps button[aria-pressed=true] b{color:#000}
+.info{margin-top:10px;min-height:5.5em;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.info h3{margin:0 0 4px;font-size:18px}
+.info p{margin:0;color:#dcdcd8}
+.info .k{color:var(--acc);font-weight:700;font-size:14px}
+
+/* video */
+video{width:100%;max-width:1000px;display:block;border:1px solid var(--line);border-radius:12px;background:#000;aspect-ratio:764/428}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+
+<header id="cover">
+  <div class="wrap">
+    <h1>3D Model of the <i>Production Site</i></h1>
+    <p class="subt">A comprehensive overview of the plant layout, process flow and equipment arrangement</p>
+    <div class="meta">
+      <span>Name:</span>
+      <span>Muzammil Siddiq<br>Chemical &amp; Process Engineer<br><span class="u">NED University of Engineering &amp; Technology</span></span>
+      <div class="row2">
+        <span><b>Location:</b><span class="u">Sri Lanka Plant</span></span>
+        <span><b>Date:</b><span class="u">14 Dec 2026 – 19 Dec 2026</span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="plant">
+    <div class="wrap">
+      <div class="tag">Steps 1–15</div>
+      <h2>The production line in 3D</h2>
+      <p class="lead">All machines in one model, in process order from the chemical room to the powder room. Yellow arrows show the material moving on. Drag to orbit, pinch or scroll to zoom, right-drag to pan. Tap a step to go to that machine.</p>
+      <div class="viewer" id="viewer">
+        <div class="wait" id="wait">Building the 3D plant…</div>
+        <div class="tools">
+          <button type="button" id="tour" aria-pressed="false">▶ Play tour</button>
+          <button type="button" id="whole">Whole line</button>
+        </div>
+        <div class="hint">Drag to orbit · pinch or scroll to zoom</div>
+      </div>
+      <ol class="steps" id="steps" aria-label="Process steps"></ol>
+      <div class="info" id="info" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="wrap">
+      <div class="tag">After step 15</div>
+      <h2>Process video</h2>
+      <p class="lead">Plays when it comes into view. Use the controls to turn the sound on or go full screen.</p>
+      <video id="vid" src="plant_video.mp4" controls playsinline muted preload="metadata"></video>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Layouts and sizes in the 3D model are estimated from photos and videos of the plant. They are not measured drawings.</div>
+</footer>
+
+<script src="models.js"></script>
+<script src="plant.js"></script>
+<script>
+{
+  // [step label, what to look at in the 3D plant, description]
+  const steps = [
+    ['Chemical room', ['chem:bins', 'chem:resin', 'chem:dust'], 'Bins of sulphur, ZDMC, DPTT and ZBS, PVC resin bags, powder sacks and the dust collector.'],
+    ['Main control room', ['chem:panels'], 'The five electrical panels in the room beside the chemical room.'],
+    ['Rubber cutting machine and kneader', ['cutting', 'kneader'], 'The hydraulic cutter on the left cuts the rubber bales, then the 100 L dispersion kneader mixes the compound.'],
+    ['Bucket conveyor', ['conveyor'], 'Inclined cleated conveyor that lifts the kneaded compound from the hopper up to the mixing mill.'],
+    ['Mixing mill', ['mill'], 'Two-roll open mill that sheets out the compound.'],
+    ['Sliding conveyor', ['sliding'], 'Inclined belt that carries the milled sheet on to the batch-off line.'],
+    ['New batch-off cooling line', ['batchoff'], 'Cools the rubber sheet, then discharges it ready for the extruder.'],
+    ['Four machines left of the extruder', ['extruder:comp', 'extruder:recv', 'extruder:dryer', 'extruder:chill'], 'Screw compressor, air receiver tank, air dryer and water chiller.'],
+    ['Extruder', ['extruder:extr'], 'Motor, gearbox, barrel, control panel and die head forming the tubes.'],
+    ['Five ovens with panels', ['tube:oven1', 'tube:oven23', 'tube:oven45', 'tube:opanels'], 'Oven 1 preheater, ovens 2–3 blowing ovens and ovens 4–5 new blue ovens, each with its panel on the right side.'],
+    ['Chimney on oven 5', ['tube:chimney', 'tube:scrub', 'tube:blower', 'tube:cooling'], 'Exhaust from the 5th oven goes through the scrubber and blower to the chimney.'],
+    ['Tubes out and print machine', ['tube:belt', 'tube:print'], 'Tubes come out of oven 5 and pass the print machine, with its panel on the right side.'],
+    ['Cutting machine', ['tube:cut'], 'Cuts the tubes to length; its panel is on the right side.'],
+    ['Final product: Gulf-O-Flex', ['tube:product'], 'Finished tubes packed in Gulf-O-Flex cartons at the end of the line.'],
+    ['Powder room', ['powder'], 'Dusting booth, powder sacks and finished Gulf-O-Flex tube cartons.']
+  ];
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const list = document.getElementById('steps');
+  list.innerHTML = steps.map((s, i) =>
+    '<li><button type="button" data-i="' + i + '" aria-pressed="false"><b>' + (i + 1) + '</b>' + esc(s[0]) + '</button></li>').join('');
+  const btns = [...list.querySelectorAll('button')];
+  const info = document.getElementById('info');
+  const wholeInfo = '<span class="k">Whole line</span><h3>Chemical room → powder room</h3><p>15 steps in one line. Tap a step, or play the tour.</p>';
+  info.innerHTML = wholeInfo;
+
+  let plant = null, cur = -1, timer = null;
+  function show(i) {
+    cur = i;
+    btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    if (i < 0) { info.innerHTML = wholeInfo; plant && plant.focus(null); return; }
+    const s = steps[i];
+    info.innerHTML = '<span class="k">Step ' + (i + 1) + ' of 15</span><h3>' + esc(s[0]) + '</h3><p>' + esc(s[2]) + '</p>';
+    btns[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    plant && plant.focus(s[1]);
+  }
+  const tourBtn = document.getElementById('tour');
+  function stopTour() { clearInterval(timer); timer = null; tourBtn.setAttribute('aria-pressed', 'false'); tourBtn.textContent = '▶ Play tour'; }
+  tourBtn.addEventListener('click', () => {
+    if (timer) { stopTour(); return; }
+    tourBtn.setAttribute('aria-pressed', 'true'); tourBtn.textContent = '❚❚ Pause tour';
+    show(cur + 1 >= steps.length ? 0 : cur + 1);
+    timer = setInterval(() => cur + 1 >= steps.length ? (stopTour(), show(-1)) : show(cur + 1), 6000);
+  });
+  btns.forEach(b => b.addEventListener('click', () => { stopTour(); show(+b.dataset.i); }));
+  document.getElementById('whole').addEventListener('click', () => { stopTour(); show(-1); });
+
+  const viewer = document.getElementById('viewer');
+  requestAnimationFrame(() => setTimeout(() => {
+    try {
+      plant = Plant.start(viewer);
+      document.getElementById('wait').remove();
+      plant.controls.addEventListener('start', stopTour);
+      if ('IntersectionObserver' in window)
+        new IntersectionObserver(es => plant.setActive(es[0].isIntersecting)).observe(viewer);
+    } catch (e) {
+      document.getElementById('wait').textContent = 'The 3D model could not start in this browser.';
+    }
+  }, 50));
+
+  // video starts when scrolled into view
+  const vid = document.getElementById('vid');
+  let started = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && !started) { started = true; vid.play().catch(() => {}); }
+    }), { threshold: 0.5 }).observe(vid);
+  }
+}
+</script>
+</body>
+</html>
